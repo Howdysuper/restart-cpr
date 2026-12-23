@@ -1,0 +1,70 @@
+/* home.module.css — S2 */
+.status {
+  display: grid;
+  gap: var(--rs-s2);
+}
+.greeting {
+  font-size: var(--rs-text-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.fresh {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--rs-s4);
+  width: 100%;
+  padding: var(--rs-s4);
+  border: 1px solid var(--rs-line);
+  border-radius: var(--rs-radius);
+  background: var(--rs-surface);
+  cursor: pointer;
+  text-align: left;
+}
+.fresh:hover {
+  border-color: var(--rs-line-strong);
+}
+.freshLabel {
+  font-weight: 600;
+  color: var(--rs-ink-2);
+}
+.freshValue {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rs-s4);
+}
+.primary {
+  display: grid;
+  gap: var(--rs-s3);
+}
+.lengthRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--rs-s3);
+}
+.demoLink {
+  min-height: var(--rs-touch);
+  padding: 0 var(--rs-s2);
+  border: none;
+  background: none;
+  color: var(--rs-heart-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.refresher {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--rs-s3);
+  padding: var(--rs-s3) 0;
+  border-top: 1px solid var(--rs-line);
+  border-bottom: 1px solid var(--rs-line);
+}
+.refresherDate {
+  font-size: var(--rs-text-lg);
+  font-weight: 700;
+}

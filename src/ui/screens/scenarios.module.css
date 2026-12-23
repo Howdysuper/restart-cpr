@@ -1,0 +1,60 @@
+/* scenarios.module.css — F9 */
+.title {
+  font-size: var(--rs-text-2xl);
+  font-weight: 650;
+}
+.story {
+  font-size: var(--rs-text-lg);
+  line-height: 1.55;
+  max-width: 34em;
+}
+.timer {
+  min-width: 3.5rem;
+  text-align: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--rs-pill);
+  background: var(--rs-ink);
+  color: var(--rs-paper);
+  font-weight: 700;
+}
+.option {
+  min-height: 3.75rem;
+  padding: var(--rs-s3) var(--rs-s4);
+  border-radius: var(--rs-radius-sm);
+  border: 1.5px solid var(--rs-line-strong);
+  background: var(--rs-surface);
+  text-align: left;
+  font-weight: 600;
+  font-size: var(--rs-text-md);
+  cursor: pointer;
+}
+.option:hover:not(:disabled) {
+  border-color: var(--rs-ink);
+}
+.option:disabled {
+  cursor: default;
+}
+.option[data-state='right'] {
+  border-color: var(--rs-good-ink);
+  background: rgb(48 164 108 / 0.1);
+}
+.option[data-state='wrong'] {
+  border-color: var(--rs-low-ink);
+  background: rgb(245 165 36 / 0.12);
+}
+.option[data-state='dim'] {
+  opacity: 0.55;
+}
+.lines {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--rs-s2);
+}
+.lines li {
+  display: flex;
+  align-items: center;
+  gap: var(--rs-s2);
+  color: var(--rs-ink-2);
+}

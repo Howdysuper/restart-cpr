@@ -1,0 +1,91 @@
+/* session.module.css — S4 on the night surface */
+.page {
+  /* The rate needle slides on a full-width rail; clip it so the page never pans sideways. */
+  overflow-x: clip;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  max-width: 35rem;
+  margin: 0 auto;
+  padding: max(var(--rs-s2), env(safe-area-inset-top)) var(--rs-s4)
+    max(var(--rs-s4), env(safe-area-inset-bottom));
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rs-s2);
+}
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rs-s3);
+}
+.timer {
+  font-size: var(--rs-text-xl);
+  font-weight: 700;
+}
+.demo,
+.paired {
+  padding: 2px 0.625rem;
+  border-radius: var(--rs-pill);
+  font-size: var(--rs-text-xs);
+  font-weight: 700;
+  border: 1px solid var(--rs-night-line);
+  color: var(--rs-night-muted);
+}
+.paired {
+  color: #7fd8a8;
+  border-color: rgb(48 164 108 / 0.5);
+}
+.main {
+  display: grid;
+  gap: var(--rs-s5);
+  align-content: center;
+  padding: var(--rs-s4) 0;
+}
+/* Short screens (phones with browser bars, small laptops): tighten before anything scrolls. */
+@media (max-height: 45em) {
+  .main {
+    gap: var(--rs-s3);
+    padding: var(--rs-s2) 0;
+  }
+}
+.countdown {
+  display: grid;
+  justify-items: center;
+  gap: var(--rs-s2);
+  padding: var(--rs-s7) 0;
+}
+.countNum {
+  font-size: clamp(7rem, 40vw, 11rem);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.countLabel {
+  font-size: var(--rs-text-xl);
+  color: var(--rs-night-muted);
+}
+.note {
+  color: var(--rs-night-muted);
+  font-size: var(--rs-text-sm);
+  text-align: center;
+}
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--rs-s3);
+}
+.controls > :only-of-type {
+  grid-column: 1 / -1;
+}
+.controls > button:first-child:nth-last-child(2) {
+  grid-column: 1 / -1;
+}
+.count {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--rs-night-muted);
+  font-size: var(--rs-text-sm);
+}

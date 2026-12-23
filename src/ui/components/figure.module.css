@@ -1,0 +1,62 @@
+/* figure.module.css — lesson illustrations */
+.figure {
+  margin: 0;
+  padding: var(--rs-s4) var(--rs-s4) var(--rs-s3);
+  background: var(--rs-surface);
+  border: 1px solid var(--rs-line);
+  border-radius: var(--rs-radius);
+  display: grid;
+  gap: var(--rs-s2);
+}
+.figure svg {
+  width: 100%;
+  height: auto;
+  max-height: 12.5rem;
+}
+.caption {
+  font-size: var(--rs-text-sm);
+  color: var(--rs-muted);
+}
+.line {
+  fill: none;
+  stroke: var(--rs-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.thin {
+  fill: none;
+  stroke: var(--rs-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.floor {
+  fill: none;
+  stroke: var(--rs-line-strong);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.soft {
+  fill: var(--rs-surface-sunk);
+  stroke: var(--rs-line-strong);
+  stroke-width: 2;
+}
+.band {
+  fill: rgb(48 164 108 / 0.35);
+}
+.accent {
+  fill: none;
+  stroke: var(--rs-heart);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.accentFill {
+  fill: var(--rs-heart);
+}
+.label {
+  fill: var(--rs-ink);
+  font-size: 0.875rem;
+  font-weight: 650;
+  font-family: var(--rs-font);
+}

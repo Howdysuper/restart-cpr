@@ -1,0 +1,253 @@
+/* session.module.css — the live instruments: depth ring, rate strip, cue banner.
+   These render on the dark "night" surface (glanceable from 1.5 m, saves OLED battery). */
+
+/* ---------- Depth ring ---------- */
+.ring {
+  position: relative;
+  margin: 0 auto;
+  /* On short screens the ring gives up height first, so the buttons stay in view. */
+  width: min(84vw, 21.25rem, max(14rem, 100dvh - 27.5rem));
+  aspect-ratio: 1;
+  --tone: var(--rs-night-muted);
+  /* The centre text scales with the ring itself, so it never collides with the ticks. */
+  container-type: inline-size;
+}
+.ringBig {
+  width: min(46vh, 28.75rem);
+}
+.ring[data-tone='good'] {
+  --tone: var(--rs-good);
+}
+.ring[data-tone='low'] {
+  --tone: var(--rs-low);
+}
+.ring[data-tone='high'] {
+  --tone: var(--rs-high);
+}
+.ring svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.track {
+  fill: none;
+  stroke: var(--rs-night-line);
+  stroke-width: 26;
+  stroke-linecap: round;
+}
+.band {
+  fill: none;
+  stroke: rgb(48 164 108 / 0.42);
+  stroke-width: 26;
+}
+.fill {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 14;
+  stroke-linecap: round;
+  transition: d var(--rs-fast) var(--rs-ease-out);
+}
+.tick {
+  stroke: var(--rs-night-muted);
+  stroke-width: 2;
+}
+.tickLabel {
+  fill: var(--rs-night-muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.mark {
+  fill: var(--rs-night);
+  stroke: var(--tone);
+  stroke-width: 4;
+  transition:
+    cx var(--rs-fast) var(--rs-ease-out),
+    cy var(--rs-fast) var(--rs-ease-out);
+}
+.pulse {
+  fill: none;
+  stroke: var(--rs-night-text);
+  stroke-width: 2;
+  opacity: 0;
+  transform-origin: 150px 150px;
+  animation: pulse 520ms var(--rs-ease-out);
+}
+@keyframes pulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+    opacity: 0.25;
+  }
+}
+:root[data-motion='reduce'] .pulse {
+  animation: none;
+  opacity: 0.25;
+}
+.ringCenter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: 2px;
+  pointer-events: none;
+}
+.ringValue {
+  font-size: 21cqi;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--rs-night-text);
+}
+.ringUnit {
+  font-size: max(0.9rem, 5.4cqi);
+  color: var(--rs-night-muted);
+  font-weight: 500;
+}
+.ringTarget {
+  /* Sits in the gap between the two ends of the arc, clear of the 0 and 8 labels. */
+  position: absolute;
+  bottom: 11cqi;
+  font-size: max(0.8rem, 4.2cqi);
+  color: var(--rs-night-muted);
+}
+
+/* ---------- Rate strip ---------- */
+.rate {
+  --tone: var(--rs-night-muted);
+  display: grid;
+  gap: var(--rs-s2);
+}
+.rate[data-tone='good'] {
+  --tone: var(--rs-good);
+}
+.rate[data-tone='low'] {
+  --tone: var(--rs-low);
+}
+.rate[data-tone='high'] {
+  --tone: var(--rs-high);
+}
+.rateHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.rateLabel {
+  font-size: var(--rs-text-sm);
+  font-weight: 600;
+  color: var(--rs-night-muted);
+}
+.rateValue {
+  font-size: var(--rs-text-2xl);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.rateUnit {
+  font-size: var(--rs-text-sm);
+  font-weight: 500;
+  color: var(--rs-night-muted);
+  margin-left: 2px;
+}
+.rateTrack {
+  position: relative;
+  height: 0.875rem;
+  border-radius: var(--rs-pill);
+  background: var(--rs-night-line);
+}
+.rateBand {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgb(48 164 108 / 0.45);
+}
+.rateRail {
+  position: absolute;
+  inset: 0;
+  transition: transform var(--rs-med) var(--rs-ease-out);
+}
+.rateNeedle {
+  position: absolute;
+  left: 0;
+  top: -0.375rem;
+  width: 0.375rem;
+  height: 1.625rem;
+  margin-left: -0.1875rem;
+  border-radius: 0.1875rem;
+  background: var(--tone);
+  box-shadow: 0 0 0 2px var(--rs-night);
+}
+.rateScale {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  font-size: var(--rs-text-xs);
+  color: var(--rs-night-muted);
+}
+.rateScale span:nth-child(2) {
+  text-align: center;
+  transform: translateX(-25%);
+}
+.rateScale span:nth-child(3) {
+  text-align: center;
+  transform: translateX(25%);
+}
+.rateScale span:last-child {
+  text-align: right;
+}
+
+/* ---------- Cue banner ---------- */
+.cue {
+  --tone: var(--rs-night-text);
+  --tone-bg: var(--rs-night-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--rs-s3);
+  min-height: 4.75rem;
+  padding: var(--rs-s3) var(--rs-s5);
+  border-radius: var(--rs-radius);
+  background: var(--tone-bg);
+  color: var(--tone);
+  border: 2px solid color-mix(in oklab, var(--tone) 55%, transparent);
+  transition:
+    background-color var(--rs-med) var(--rs-ease-out),
+    color var(--rs-med) var(--rs-ease-out);
+}
+.cueBig {
+  min-height: 6.875rem;
+}
+.cue[data-tone='good'] {
+  --tone: #7fd8a8;
+  --tone-bg: rgb(48 164 108 / 0.16);
+}
+.cue[data-tone='low'] {
+  --tone: #ffc65c;
+  --tone-bg: rgb(245 165 36 / 0.14);
+}
+.cue[data-tone='high'] {
+  --tone: #a9bcff;
+  --tone-bg: rgb(62 99 221 / 0.2);
+}
+.cueIcon {
+  display: grid;
+  place-items: center;
+}
+.cueText {
+  font-size: clamp(1.6rem, 7vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.cueBig .cueText {
+  font-size: clamp(2.25rem, 5vh, 3.5rem);
+}

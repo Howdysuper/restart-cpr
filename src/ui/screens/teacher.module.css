@@ -1,0 +1,126 @@
+/* teacher.module.css — S7 */
+.classHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--rs-s3) var(--rs-s5);
+}
+.code {
+  font-size: var(--rs-text-3xl);
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.tally {
+  font-size: var(--rs-text-lg);
+  font-weight: 650;
+  color: var(--rs-ink-2);
+}
+.grid {
+  display: grid;
+  gap: var(--rs-s4);
+  align-items: start;
+}
+@media (min-width: 860px) {
+  .grid {
+    grid-template-columns: minmax(21.25rem, 26.25rem) 1fr;
+  }
+}
+.initials {
+  font-size: var(--rs-text-2xl);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  max-width: 11.25rem;
+}
+.checklist {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.checkRow {
+  display: flex;
+  align-items: center;
+  gap: var(--rs-s3);
+  min-height: var(--rs-touch);
+  cursor: pointer;
+}
+.checkRow input {
+  width: 1.375rem;
+  height: 1.375rem;
+  accent-color: var(--rs-good-ink);
+}
+.result {
+  display: grid;
+  gap: var(--rs-s2);
+  padding: var(--rs-s4);
+  border-radius: var(--rs-radius-sm);
+  background: rgb(245 165 36 / 0.13);
+}
+.result[data-pass='true'] {
+  background: rgb(48 164 108 / 0.12);
+}
+.resultWord {
+  font-size: var(--rs-text-xl);
+  font-weight: 650;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th {
+  text-align: left;
+  font-size: var(--rs-text-sm);
+  color: var(--rs-muted);
+  font-weight: 600;
+  padding: var(--rs-s2);
+  border-bottom: 1px solid var(--rs-line-strong);
+}
+.table td {
+  padding: var(--rs-s3) var(--rs-s2);
+  border-bottom: 1px solid var(--rs-line);
+}
+.numCol {
+  text-align: right !important;
+}
+.pill {
+  display: inline-block;
+  padding: 2px 0.625rem;
+  border-radius: var(--rs-pill);
+  font-size: var(--rs-text-sm);
+  font-weight: 650;
+  background: rgb(245 165 36 / 0.16);
+  color: var(--rs-low-ink);
+}
+.pill[data-pass='true'] {
+  background: rgb(48 164 108 / 0.14);
+  color: var(--rs-good-ink);
+}
+.print {
+  display: none;
+}
+@media print {
+  .print {
+    display: block;
+    color: #000;
+    font-size: 12pt;
+  }
+  .print h1 {
+    font-size: 18pt;
+    margin-bottom: 6pt;
+  }
+  .print table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12pt;
+  }
+  .print th,
+  .print td {
+    border: 1px solid #999;
+    padding: 4pt 6pt;
+    text-align: left;
+  }
+}

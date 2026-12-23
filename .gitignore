@@ -1,0 +1,14 @@
+node_modules
+dist
+dev-dist
+coverage
+docs/api
+test-results
+playwright-report
+.wrangler
+public/mediapipe
+.impeccable/review
+.impeccable/mocks
+.impeccable/config.local.json
+*.log
+.DS_Store
